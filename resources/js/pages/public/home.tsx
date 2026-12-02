@@ -45,7 +45,7 @@ export default function Home({
                         <h1 className="site-heading max-w-[13ch] text-[clamp(2.65rem,5.45vw,5.25rem)] text-pretty">
                             {business.tagline}
                         </h1>
-                        <p className="mt-5 max-w-lg text-base leading-relaxed text-stone-700 sm:mt-6 sm:text-lg">
+                        <p className="mt-5 max-w-lg text-base leading-relaxed text-site-muted sm:mt-6 sm:text-lg">
                             {business.description}
                         </p>
                         <div className="mt-8 flex flex-wrap gap-3">
@@ -69,7 +69,7 @@ export default function Home({
                                 fetchPriority="high"
                             />
                         ) : (
-                            <div className="grid aspect-[6/5] place-items-center bg-[#162b26] text-white">
+                            <div className="grid aspect-[6/5] place-items-center bg-site-deep text-white">
                                 <BrandIcon
                                     name={business.logo_icon}
                                     className="size-24"

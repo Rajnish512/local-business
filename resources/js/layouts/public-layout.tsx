@@ -1,7 +1,8 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Menu, MessageCircle, Moon, Phone, Sun, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { useAppearance } from '@/hooks/use-appearance';
 import { BrandIcon } from '@/lib/brand-icons';
 import type { Business, SeoData } from '@/types/business';
 
@@ -20,6 +21,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     } = usePage<{ business: Business; seo: SeoData }>();
     const path = url.split('?')[0];
     const menu = useRef<HTMLDetailsElement>(null);
+    const { resolvedAppearance, updateAppearance } = useAppearance();
 
     useEffect(() => {
         if (menu.current) menu.current.open = false;
@@ -122,55 +124,85 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     >
                         {nav}
                     </nav>
-                    <a
-                        className="site-button hidden lg:inline-flex"
-                        href={business.phone_href}
-                    >
-                        <Phone size={16} aria-hidden="true" /> {business.phone}
-                    </a>
-                    <details
-                        ref={menu}
-                        className="site-mobile-menu relative lg:hidden"
-                        onKeyDown={(event) => {
-                            if (
-                                event.key === 'Escape' &&
-                                event.currentTarget.open
-                            ) {
-                                event.currentTarget.open = false;
-                                event.currentTarget
-                                    .querySelector('summary')
-                                    ?.focus();
+                    <div className="flex shrink-0 items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() =>
+                                updateAppearance(
+                                    resolvedAppearance === 'dark'
+                                        ? 'light'
+                                        : 'dark',
+                                )
                             }
-                        }}
-                    >
-                        <summary
-                            aria-label="Navigation menu"
-                            className="site-mark cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                            aria-label={
+                                resolvedAppearance === 'dark'
+                                    ? 'Switch to light mode'
+                                    : 'Switch to dark mode'
+                            }
+                            title={
+                                resolvedAppearance === 'dark'
+                                    ? 'Light mode'
+                                    : 'Dark mode'
+                            }
+                            className="grid size-10 cursor-pointer place-items-center rounded-full border border-site-line text-site-fg hover:bg-site-raise"
                         >
-                            <Menu
-                                className="site-menu-open"
-                                size={22}
-                                aria-hidden="true"
-                            />
-                            <X
-                                className="site-menu-close"
-                                size={22}
-                                aria-hidden="true"
-                            />
-                        </summary>
-                        <nav
-                            aria-label="Main navigation"
-                            className="site-mobile-panel absolute right-0 mt-3 flex w-52 flex-col gap-1 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl"
+                            {resolvedAppearance === 'dark' ? (
+                                <Sun size={18} aria-hidden="true" />
+                            ) : (
+                                <Moon size={18} aria-hidden="true" />
+                            )}
+                        </button>
+                        <a
+                            className="site-button hidden lg:inline-flex"
+                            href={business.phone_href}
                         >
-                            {nav}
-                            <a
-                                className="site-nav-link"
-                                href={business.phone_href}
+                            <Phone size={16} aria-hidden="true" />{' '}
+                            {business.phone}
+                        </a>
+                        <details
+                            ref={menu}
+                            className="site-mobile-menu relative lg:hidden"
+                            onKeyDown={(event) => {
+                                if (
+                                    event.key === 'Escape' &&
+                                    event.currentTarget.open
+                                ) {
+                                    event.currentTarget.open = false;
+                                    event.currentTarget
+                                        .querySelector('summary')
+                                        ?.focus();
+                                }
+                            }}
+                        >
+                            <summary
+                                aria-label="Navigation menu"
+                                className="site-mark cursor-pointer list-none [&::-webkit-details-marker]:hidden"
                             >
-                                Call {business.phone}
-                            </a>
-                        </nav>
-                    </details>
+                                <Menu
+                                    className="site-menu-open"
+                                    size={22}
+                                    aria-hidden="true"
+                                />
+                                <X
+                                    className="site-menu-close"
+                                    size={22}
+                                    aria-hidden="true"
+                                />
+                            </summary>
+                            <nav
+                                aria-label="Main navigation"
+                                className="site-mobile-panel absolute right-0 mt-3 flex w-52 flex-col gap-1 rounded-2xl border border-site-line bg-site-surface p-2 shadow-xl"
+                            >
+                                {nav}
+                                <a
+                                    className="site-nav-link"
+                                    href={business.phone_href}
+                                >
+                                    Call {business.phone}
+                                </a>
+                            </nav>
+                        </details>
+                    </div>
                 </div>
             </header>
             <main id="main" tabIndex={-1}>
@@ -228,7 +260,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             {/* Phones and tablets: call and WhatsApp always one tap away. */}
             <nav
                 aria-label="Quick contact"
-                className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
+                className="fixed inset-x-0 bottom-0 z-40 border-t border-site-line bg-site-bg/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
             >
                 <div
                     className={

@@ -89,7 +89,7 @@ export function PageIntro({
             <div className="site-wrap site-enter">
                 <h1 className="site-heading text-5xl sm:text-6xl">{title}</h1>
                 {children && (
-                    <p className="mt-5 max-w-2xl text-lg text-stone-700">
+                    <p className="mt-5 max-w-2xl text-lg text-site-muted">
                         {children}
                     </p>
                 )}
@@ -113,12 +113,12 @@ export function ServiceGrid({ services }: { services: Service[] }) {
                         <SiteIcon name={service.icon} />
                         <ArrowUpRight
                             aria-hidden="true"
-                            className="site-service-arrow text-stone-500 group-hover:text-inherit"
+                            className="site-service-arrow text-site-subtle group-hover:text-inherit"
                             size={20}
                         />
                     </div>
                     <h3 className="mt-5 text-xl font-bold">{service.title}</h3>
-                    <p className="mt-2 mb-5 text-sm leading-relaxed text-stone-700">
+                    <p className="mt-2 mb-5 text-sm leading-relaxed text-site-muted">
                         {service.summary}
                     </p>
                     {service.price_from && (
@@ -138,7 +138,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             {items.map((item) => (
                 <figure
                     key={item.id}
-                    className="site-gallery-card overflow-hidden rounded-2xl border border-stone-200 bg-white"
+                    className="site-gallery-card overflow-hidden rounded-2xl border border-site-line bg-site-surface"
                 >
                     {item.image_url ? (
                         <img
@@ -148,7 +148,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                             loading="lazy"
                         />
                     ) : (
-                        <div className="grid aspect-[4/3] place-items-center bg-[#edf3ed]">
+                        <div className="grid aspect-[4/3] place-items-center bg-site-soft">
                             <Image size={32} aria-hidden="true" />
                         </div>
                     )}
@@ -160,7 +160,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                         )}
                         <h3 className="font-bold">{item.title}</h3>
                         {item.caption && (
-                            <p className="mt-1 text-sm text-stone-700">
+                            <p className="mt-1 text-sm text-site-muted">
                                 {item.caption}
                             </p>
                         )}
@@ -175,7 +175,7 @@ export function Proof({ stats, whyUs }: { stats: Stat[]; whyUs: Reason[] }) {
     return (
         <>
             {!!stats.length && (
-                <dl className="grid gap-6 rounded-2xl bg-[#162b26] p-8 text-white sm:grid-cols-3">
+                <dl className="grid gap-6 rounded-2xl border border-white/10 bg-site-deep p-8 text-white sm:grid-cols-3">
                     {stats.map((stat) => (
                         <div
                             key={stat.label}
@@ -203,7 +203,7 @@ export function Proof({ stats, whyUs }: { stats: Stat[]; whyUs: Reason[] }) {
                                 <h3 className="mt-4 font-bold">
                                     {reason.title}
                                 </h3>
-                                <p className="mt-2 text-sm text-stone-700">
+                                <p className="mt-2 text-sm text-site-muted">
                                     {reason.text}
                                 </p>
                             </div>
@@ -254,11 +254,11 @@ export function Reviews({ testimonials }: { testimonials: Testimonial[] }) {
 export function ContactStrip() {
     const { business } = usePage<{ business: Business }>().props;
     return (
-        <section className="bg-[#edf3ed] py-12">
+        <section className="bg-site-soft py-12">
             <div className="site-wrap flex flex-wrap items-center justify-between gap-5">
                 <div>
                     <h2 className="site-heading text-4xl">How can we help?</h2>
-                    <p className="mt-2 text-stone-700">
+                    <p className="mt-2 text-site-muted">
                         {business.hours_note ||
                             'Tell us what you need and we’ll get back to you.'}
                     </p>

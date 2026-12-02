@@ -297,7 +297,7 @@ export default function Contact({
                             href={business.directions_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-5 grid aspect-video w-full place-items-center rounded-lg border border-dashed border-stone-300 bg-stone-100 p-4 text-center text-sm font-semibold"
+                            className="mt-5 grid aspect-video w-full place-items-center rounded-lg border border-dashed border-site-line-strong bg-site-raise p-4 text-center text-sm font-semibold"
                         >
                             <span className="flex flex-col items-center gap-2">
                                 <MapPin size={22} />
