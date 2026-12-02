@@ -33,7 +33,19 @@ For frontend hot reload, run `npm run dev` in a second terminal. If you use a di
 
 1. In **Admin → Business settings**, update the business name, colours, contact details, opening hours, service area, business highlights, and legal copy. To use an image uploaded through the gallery as the hero, copy its `/media/gallery/…` path into the hero image field. To bundle a replacement, save it under `public/images` and enter its `/images/…` path. Leave the field blank to use the default layout without a photo.
 2. Replace the sample services, testimonials, and project photos in their admin sections. Unpublished content stays out of the public pages and sitemap.
-3. The favicons (`/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`) are drawn from the primary brand colour, so they update when the colour changes. To change the droplet shape, edit `app/Support/Favicon.php`. To use your own artwork, put the files in `public/` with the same names; files there take priority over the generated icons.
+3. Pick a **Logo icon** in Business settings (scissors for a salon, coffee for a café, stethoscope for a clinic and so on). It is used in the header and for the generated favicons (`/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`) and link-preview image (`/og-image.png`, used when no hero image is set), all drawn in the primary brand colour. To use your own artwork, put files with the same names in `public/`; files there take priority. To add more icons, add them to `scripts/build-brand-icons.mjs` and `resources/js/lib/brand-icons.tsx`, then run `node scripts/build-brand-icons.mjs` (needs Edge or Chrome).
+
+## Email and uploads
+
+- Enquiries are always saved in the admin. To also receive them by email, set `MAIL_MAILER=smtp` and your mailbox details in `.env`; `.env.example` has a Hostinger example. Until then the admin dashboard shows a reminder.
+- Uploaded gallery photos are rotated upright, resized to 1600px and saved as WebP when the server's GD library supports it (most hosts do; the bundled local PHP does not support JPEG or WebP, so locally they are stored as uploaded). `public/.user.ini` raises the upload limit to 12 MB on hosts that use PHP-FPM.
+
+## Before going live
+
+- Change the admin login (`ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env` before seeding, or in **Account** after logging in).
+- Set `APP_ENV=production`, `APP_DEBUG=false` and `APP_URL` to the real address.
+- Use PHP 8.3 or newer on the server.
+
 4. To use the rebrand as defaults for future copies, edit `config/business.php` and replace the demo content in `database/seeders/DatabaseSeeder.php`. Saved business settings take precedence over the defaults.
 
 ## Checks
