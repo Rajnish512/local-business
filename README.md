@@ -34,6 +34,7 @@ For frontend hot reload, run `npm run dev` in a second terminal. If you use a di
 1. In **Admin → Business settings**, update the business name, colours, contact details, opening hours, service area, business highlights, and legal copy. To use an image uploaded through the gallery as the hero, copy its `/media/gallery/…` path into the hero image field. To bundle a replacement, save it under `public/images` and enter its `/images/…` path. Leave the field blank to use the default layout without a photo.
 2. Replace the sample services, testimonials, and project photos in their admin sections. Unpublished content stays out of the public pages and sitemap.
 3. Pick a **Logo icon** in Business settings (scissors for a salon, coffee for a café, stethoscope for a clinic and so on). It is used in the header and for the generated favicons (`/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`) and link-preview image (`/og-image.png`, used when no hero image is set), all drawn in the primary brand colour. To use your own artwork, put files with the same names in `public/`; files there take priority. To add more icons, add them to `scripts/build-brand-icons.mjs` and `resources/js/lib/brand-icons.tsx`, then run `node scripts/build-brand-icons.mjs` (needs Edge or Chrome).
+4. To use the rebrand as defaults for future copies, edit `config/business.php` and replace the demo content in `database/seeders/DatabaseSeeder.php`. Saved business settings take precedence over the defaults.
 
 ## Email and uploads
 
@@ -45,8 +46,6 @@ For frontend hot reload, run `npm run dev` in a second terminal. If you use a di
 - Change the admin login (`ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env` before seeding, or in **Account** after logging in).
 - Set `APP_ENV=production`, `APP_DEBUG=false` and `APP_URL` to the real address.
 - Use PHP 8.3 or newer on the server.
-
-4. To use the rebrand as defaults for future copies, edit `config/business.php` and replace the demo content in `database/seeders/DatabaseSeeder.php`. Saved business settings take precedence over the defaults.
 
 ## Checks
 
