@@ -23,7 +23,8 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        if (! app()->environment('local', 'testing')) {
+        // Sample content is for local work and the public demo, never a real site.
+        if (! app()->environment('local', 'testing') && ! config('business.demo')) {
             return;
         }
 
@@ -94,9 +95,11 @@ class DatabaseSeeder extends Seeder
         }
 
         if (Enquiry::query()->doesntExist()) {
-            Enquiry::factory()->create([
+            // A plain insert, not a factory: Faker isn't installed on production servers.
+            Enquiry::query()->create([
                 'name' => 'Sam Example',
                 'email' => 'sam@example.com',
+                'phone' => '(555) 010-4821',
                 'service_id' => Service::query()->where('slug', 'boiler-servicing')->value('id'),
                 'message' => 'Hi, could you service our boiler next week? Mornings work best. Thanks!',
             ]);

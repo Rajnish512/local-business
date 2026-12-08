@@ -11,7 +11,8 @@ export default function Contact({
     services: Pick<Service, 'id' | 'title'>[];
     selectedService: number | null;
 }) {
-    const { business } = usePage<{ business: Business }>().props;
+    const { business, demo } = usePage<{ business: Business; demo: boolean }>()
+        .props;
     const [sent, setSent] = useState(false);
     const form = useForm({
         name: '',
@@ -194,6 +195,13 @@ export default function Contact({
                             </span>
                         </label>
                         {error('consent')}
+                        {demo && (
+                            <p className="text-sm opacity-80">
+                                This is a demo site: please use made-up details.
+                                Enquiries appear in the demo admin, which anyone
+                                can open, and are deleted every night.
+                            </p>
+                        )}
                         <button
                             className="site-button"
                             disabled={form.processing}

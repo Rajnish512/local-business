@@ -1,5 +1,7 @@
 # Local business website template
 
+**Live demo:** https://business.mishradigitalsolutions.com (admin sign-in: `admin@riverbend.demo` / `riverbend-demo`). The demo uses fictional data and resets every night.
+
 This Laravel 13 project uses the official React starter kit with Inertia 3, React, TypeScript, Tailwind CSS and Fortify. The default business, Riverbend Plumbing & Heating, is fictional. The bundled project photos were generated for the demo.
 
 ## Run locally

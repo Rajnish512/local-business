@@ -30,6 +30,29 @@ class Enquiry extends Model
         return ['read_at' => 'datetime'];
     }
 
+    /**
+     * On the public demo anyone can open the admin, so enquirers' contact
+     * details are partly hidden there.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(): array
+    {
+        $data = parent::toArray();
+        if (config('business.demo')) {
+            if (is_string($data['email'] ?? null)) {
+                [$user, $domain] = array_pad(explode('@', $data['email'], 2), 2, '');
+                $data['email'] = mb_substr($user, 0, 1).'•••@'.$domain;
+            }
+            if (is_string($data['phone'] ?? null) && $data['phone'] !== '') {
+                $digits = preg_replace('/\D/', '', $data['phone']) ?? '';
+                $data['phone'] = strlen($digits) >= 4 ? substr($digits, 0, 2).str_repeat('•', strlen($digits) - 4).substr($digits, -2) : '••••';
+            }
+        }
+
+        return $data;
+    }
+
     /** @return BelongsTo<Service, $this> */
     public function service(): BelongsTo
     {

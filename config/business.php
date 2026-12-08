@@ -22,6 +22,11 @@ return [
     'admin_email' => (string) env('ADMIN_EMAIL', 'admin@example.com'),
     'admin_password' => (string) env('ADMIN_PASSWORD', 'password'),
 
+    // Public portfolio demo: shows the admin login on the sign-in page, turns off
+    // photo uploads and account changes, hides enquirers' contact details, and
+    // lets `business:demo-reset` wipe and reseed the data every night.
+    'demo' => (bool) env('BUSINESS_DEMO', false),
+
     'hero_image' => '/images/riverbend-hero.webp',
 
     'tagline' => 'Friendly, fixed-price plumbing for Riverbend homes.',

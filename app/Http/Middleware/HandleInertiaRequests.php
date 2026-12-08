@@ -47,6 +47,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $user,
             ],
             'unreadEnquiries' => fn () => $user?->is_admin ? Enquiry::query()->whereNull('read_at')->count() : 0,
+            'demo' => (bool) config('business.demo'),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

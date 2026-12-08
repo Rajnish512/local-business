@@ -26,7 +26,12 @@ class GalleryController extends Controller
     public function store(Request $request, ImageOptimizer $optimizer): RedirectResponse
     {
         $data = $request->validate([
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240', function (string $attribute, mixed $value, \Closure $fail): void {
+                // The public demo keeps to the bundled photos, so visitors can't publish their own images.
+                if (config('business.demo')) {
+                    $fail('Photo uploads are turned off in the demo. Everything else here works.');
+                }
+            }],
             ...$this->rules(),
         ]);
 
