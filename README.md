@@ -6,7 +6,7 @@ This Laravel 13 project uses the official React starter kit with Inertia 3, Reac
 
 ## Run locally
 
-Use PHP 8.3 or newer with PDO SQLite, Composer 2, and Node.js 22.12 or newer. From the project directory in PowerShell, run the following for a fresh copy.
+Use PHP 8.4 or newer with PDO SQLite, Composer 2, and Node.js 22.12 or newer. From the project directory in PowerShell, run the following for a fresh copy.
 
 ```powershell
 composer install
@@ -47,7 +47,7 @@ For frontend hot reload, run `npm run dev` in a second terminal. If you use a di
 
 - Change the admin login (`ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env` before seeding, or in **Account** after logging in).
 - Set `APP_ENV=production`, `APP_DEBUG=false` and `APP_URL` to the real address.
-- Use PHP 8.3 or newer on the server.
+- Use PHP 8.4 or newer on the server.
 
 ## Checks
 
